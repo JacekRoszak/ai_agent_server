@@ -1,0 +1,10 @@
+# Scheduled tasks — sidekiq-cron
+# Dodawać tutaj zaplanowane joby cykliczne.
+# Format: https://github.com/sidekiq-cron/sidekiq-cron
+#
+# Przykład (odkomentować gdy job będzie gotowy):
+# zabbix_daily_report:
+#   cron: "0 7 * * *"
+#   class: "Scheduled::ZabbixDailyReportJob"
+#   queue: scheduled
+#   description: "Codzienny raport alertów Zabbix o 7:00"

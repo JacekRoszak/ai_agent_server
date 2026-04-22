@@ -1,0 +1,25 @@
+h2 Błąd w ai_agent_server
+
+table style="border-collapse: collapse; width: 100%;"
+  tr
+    td style="padding: 8px; border: 1px solid #ddd; font-weight: bold;" Czas
+    td style="padding: 8px; border: 1px solid #ddd;" = @timestamp
+  tr
+    td style="padding: 8px; border: 1px solid #ddd; font-weight: bold;" Klasa błędu
+    td style="padding: 8px; border: 1px solid #ddd;" = @error_class
+  tr
+    td style="padding: 8px; border: 1px solid #ddd; font-weight: bold;" Komunikat
+    td style="padding: 8px; border: 1px solid #ddd;" = @error_message
+
+- if @context.present?
+  h3 Kontekst
+  table style="border-collapse: collapse; width: 100%;"
+    - @context.each do |key, value|
+      tr
+        td style="padding: 8px; border: 1px solid #ddd; font-weight: bold;" = key
+        td style="padding: 8px; border: 1px solid #ddd;" = value
+
+- if @backtrace.present?
+  h3 Backtrace
+  pre style="background: #f5f5f5; padding: 12px; font-size: 12px; overflow-x: auto;"
+    = @backtrace

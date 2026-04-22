@@ -1,0 +1,8 @@
+---
+:concurrency: 5
+:queues:
+  - [chat, 3]       # Priorytet — odpowiedzi Claude
+  - [default, 2]
+  - [mailers, 2]
+  - [tools, 2]
+  - [scheduled, 1]

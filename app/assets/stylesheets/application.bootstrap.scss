@@ -1,0 +1,153 @@
+// Kolory firmowe Intermeble
+$primary: #ed1b2d;
+$success: #22c55e;
+$body-bg: #0a0e1a;
+$body-color: #e5e7eb;
+
+// Dark mode overrides
+$dark: #111827;
+$card-bg: #111827;
+$input-bg: #1f2937;
+$input-border-color: #374151;
+$input-color: #fff;
+
+@import 'bootstrap/scss/bootstrap';
+@import 'bootstrap-icons/font/bootstrap-icons';
+
+// === Custom styles ===
+
+// Scrollbar — ciemny motyw
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0e1a;
+}
+::-webkit-scrollbar-thumb {
+  background: #374151;
+  border-radius: 3px;
+}
+
+// Markdown w odpowiedziach Claude
+.markdown-content {
+  h1, h2, h3, h4, h5, h6 {
+    color: #f3f4f6;
+    margin-top: 1em;
+    margin-bottom: 0.5em;
+
+    &:first-child {
+      margin-top: 0;
+    }
+  }
+
+  p {
+    margin-bottom: 0.5em;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  // Tabele w odpowiedziach
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.5em 0;
+    font-size: 0.9em;
+
+    th, td {
+      padding: 6px 10px;
+      border: 1px solid #374151;
+      text-align: left;
+    }
+
+    th {
+      background-color: #1f2937;
+      color: #ed1b2d;
+    }
+  }
+
+  // Bloki kodu
+  pre {
+    background-color: #1e1e2e;
+    border-radius: 8px;
+    padding: 12px;
+    overflow-x: auto;
+    margin: 0.5em 0;
+  }
+
+  code {
+    font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
+    font-size: 0.88em;
+  }
+
+  // Inline code
+  p code, li code {
+    background-color: #1f2937;
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: #f87171;
+  }
+
+  // Listy
+  ul, ol {
+    margin: 0.3em 0;
+    padding-left: 1.5em;
+  }
+
+  li {
+    margin-bottom: 0.2em;
+  }
+
+  // Blockquote
+  blockquote {
+    border-left: 3px solid #ed1b2d;
+    padding-left: 12px;
+    color: #9ca3af;
+    margin: 0.5em 0;
+  }
+}
+
+// Auto-resize textarea
+textarea#message-input {
+  overflow-y: hidden;
+  transition: height 0.1s ease;
+}
+
+// Aktywna konwersacja w sidebarze
+.active-conversation {
+  background-color: #1f2937 !important;
+}
+
+// Loader / spinner dla streaming
+.typing-indicator {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px 0;
+
+  span {
+    width: 6px;
+    height: 6px;
+    background-color: #ed1b2d;
+    border-radius: 50%;
+    animation: typing-bounce 1.4s infinite;
+
+    &:nth-child(2) { animation-delay: 0.2s; }
+    &:nth-child(3) { animation-delay: 0.4s; }
+  }
+}
+
+@keyframes typing-bounce {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+// Tool use indicator
+.tool-use-indicator {
+  color: #f59e0b;
+  font-size: 0.85rem;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background-color: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+}

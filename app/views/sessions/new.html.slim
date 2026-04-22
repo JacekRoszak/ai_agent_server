@@ -1,0 +1,31 @@
+- content_for(:title, "Logowanie — AI Agent Server")
+
+.d-flex.justify-content-center.align-items-center style="min-height: 100vh;"
+  .card style="width: 400px; background-color: #111827; border: 1px solid #1f2937;"
+    .card-body.p-4
+      h3.text-center.mb-4 style="color: #ed1b2d;"
+        | AI Agent Server
+      p.text-center.text-muted.mb-4
+        | Portal AI — Intermeble
+
+      - if flash[:alert]
+        .alert.alert-danger.py-2
+          = flash[:alert]
+
+      = form_tag login_path, method: :post
+        .mb-3
+          label.form-label for="email" Email
+          input.form-control#email type="email" name="email" required="" autofocus="" \
+            placeholder="jan.kowalski@intermeble.com.pl" \
+            style="background-color: #1f2937; border-color: #374151; color: #fff;"
+
+        .mb-3
+          label.form-label for="password" Hasło
+          input.form-control#password type="password" name="password" required="" \
+            style="background-color: #1f2937; border-color: #374151; color: #fff;"
+
+        button.btn.w-100.mt-2 type="submit" style="background-color: #ed1b2d; border-color: #ed1b2d; color: #fff;"
+          | Zaloguj się
+
+      p.text-center.text-muted.mt-3 style="font-size: 0.85rem;"
+        | Logowanie kontem z portalu Helpdesk
